@@ -1,0 +1,3 @@
+- Add this ZIP to Claude Code.
+- Say: “Install these for me.”
+- Answer Claude’s questions to make the studio your own.
