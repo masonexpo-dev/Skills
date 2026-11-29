@@ -1,0 +1,183 @@
+{
+ "memo1": {
+  "scenes": [
+   {
+    "id": "hook",
+    "img": "selfie.png",
+    "ov": "violet",
+    "pos": "50% 25%",
+    "card": "Stop pounding<br>your knees",
+    "capTop": 1270
+   },
+   {
+    "id": "jack",
+    "img": "studio-red.jpg",
+    "ov": "red",
+    "card": "Running =<br>jackhammer",
+    "cardc": "red",
+    "shake": true
+   },
+   {
+    "id": "press",
+    "img": "studio-blue.jpg",
+    "ov": "blue",
+    "card": "Climbing =<br>hydraulic press",
+    "cardc": "blue"
+   },
+   {
+    "id": "alc",
+    "img": "studio-purple.jpg",
+    "ov": "dim",
+    "chips": [
+     "Arms pull",
+     "Legs drive",
+     "Core holds"
+    ]
+   },
+   {
+    "id": "class",
+    "img": "me-dumbbell.png",
+    "ov": "violet",
+    "pos": "50% 10%",
+    "card": "XCLIMB<br>+ Strength",
+    "cardTop": 660
+   },
+   {
+    "id": "oil",
+    "img": "me-lean.png",
+    "ov": "blue",
+    "pos": "50% 5%",
+    "card": "Your weekly<br>oil change",
+    "cardc": "blue",
+    "cardTop": 660
+   },
+   {
+    "id": "gauge",
+    "img": "door.png",
+    "ov": "dim",
+    "pos": "50% 20%",
+    "card": "Walk in on E.<br>Walk out on F.",
+    "cardc": "green",
+    "gfx": "gauge"
+   },
+   {
+    "id": "rung",
+    "img": "studio-wide.jpg",
+    "ov": "dim",
+    "card": "Every rung =<br>real life",
+    "chips": [
+     "Stairs \u2713",
+     "Groceries \u2713"
+    ]
+   },
+   {
+    "id": "cal",
+    "grad": "linear-gradient(165deg,#3A10A8,#1B2FB8 60%,#0A0620)",
+    "card": "Sundays",
+    "gfx": "cal"
+   },
+   {
+    "id": "cta",
+    "gfx": "cta",
+    "sub": "for a guest pass"
+   }
+  ]
+ },
+ "memo2": {
+  "scenes": [
+   {
+    "id": "hook",
+    "img": "selfie.png",
+    "ov": "violet",
+    "pos": "50% 25%",
+    "card": "Your best week<br>starts Sunday",
+    "capTop": 1270
+   },
+   {
+    "id": "monday",
+    "img": "studio-blue.jpg",
+    "ov": "dim",
+    "card": "\"I'll start<br>Monday\"",
+    "cardc": "blue",
+    "big": "MON"
+   },
+   {
+    "id": "crash",
+    "img": "studio-red.jpg",
+    "ov": "red",
+    "chips": [
+     "Emails",
+     "Kids",
+     "3PM crash"
+    ],
+    "shake": true
+   },
+   {
+    "id": "deposit",
+    "img": "me-lean.png",
+    "ov": "violet",
+    "pos": "50% 5%",
+    "card": "Sunday =<br>the deposit",
+    "cardc": "green",
+    "cardTop": 660
+   },
+   {
+    "id": "class",
+    "img": "me-dumbbell.png",
+    "ov": "violet",
+    "pos": "50% 10%",
+    "card": "XCLIMB<br>+ Strength",
+    "cardTop": 660
+   },
+   {
+    "id": "coin",
+    "grad": "linear-gradient(165deg,#1A0A4A,#3A10A8 60%,#0A0620)",
+    "card": "Money in<br>the bank",
+    "cardc": "green",
+    "gfx": "coin"
+   },
+   {
+    "id": "week",
+    "grad": "linear-gradient(165deg,#062A2A,#0A3D6B 55%,#0A0620)",
+    "card": "The week earns<br>interest",
+    "cardc": "green",
+    "gfx": "week"
+   },
+   {
+    "id": "drive",
+    "img": "studio-purple.jpg",
+    "ov": "dim",
+    "card": "Don't blow<br>the deposit",
+    "cardc": "red"
+   },
+   {
+    "id": "curve",
+    "grad": "linear-gradient(165deg,#1A0A4A,#3A10A8 60%,#0A0620)",
+    "card": "Stack 'em.<br>It compounds.",
+    "cardc": "green",
+    "gfx": "curve"
+   },
+   {
+    "id": "rung",
+    "img": "studio-wide.jpg",
+    "ov": "dim",
+    "chips": [
+     "Stairs \u2713",
+     "Groceries \u2713",
+     "One trip \u2713"
+    ]
+   },
+   {
+    "id": "cal",
+    "grad": "linear-gradient(165deg,#3A10A8,#1B2FB8 60%,#0A0620)",
+    "card": "Sundays",
+    "gfx": "cal"
+   },
+   {
+    "id": "cta",
+    "gfx": "cta",
+    "sub": "& make your first deposit"
+   }
+  ]
+ }
+}
