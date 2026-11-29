@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+:root{--v:#7A2CFF;--b:#2B5BFF;--m:#FF2E9A;--r:#FF3B3B;--g:#2EE88A;--n:#0A0620}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:Inter,sans-serif}
+.f{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;background:var(--n)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;inset:0}
+.safe{position:absolute;left:80px;right:80px;top:250px;bottom:320px;z-index:3}
+.h{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95}
+.p{font:500 44px/1.3 Inter}
+.p b{font-weight:800}
+.tag{font:800 30px/1 Inter;letter-spacing:.2em;text-transform:uppercase}
+.m{color:var(--m)} .g{color:var(--g)}
+.glow{text-shadow:0 0 40px rgba(255,46,154,.6)}
+.pill{display:inline-block;background:var(--m);padding:14px 22px;border-radius:10px}
+svg text{font-family:Inter}
+</style></head><body>
+
+<!-- 1 OPEN -->
+<section class="f" id="f1">
+  <img class="bg" src="selfie.png" style="object-position:50% 30%">
+  <div class="ov" style="background:linear-gradient(180deg,rgba(10,6,32,.15) 40%,rgba(90,20,200,.6) 70%,rgba(10,6,32,.92) 88%)"></div>
+  <div class="safe" style="display:flex;flex-direction:column;justify-content:flex-end">
+    <div class="tag pill" style="align-self:flex-start">Xcore · Sunday</div>
+    <div class="h" style="font-size:150px;margin-top:24px">Your tune-up<br><span class="m glow">is Sunday.</span></div>
+    <div class="p" style="margin-top:20px">Climbers are ready. Are you?</div>
+  </div>
+</section>
+
+<!-- 2 EMPTY -->
+<section class="f" id="f2">
+  <img class="bg" src="studio-red.jpg">
+  <div class="ov" style="background:linear-gradient(180deg,rgba(20,0,6,.9),rgba(70,0,12,.82) 55%,rgba(20,0,6,.94))"></div>
+  <div class="safe">
+    <div class="tag" style="color:var(--r)">⚠ Low fuel</div>
+    <div class="h" style="font-size:140px;margin-top:30px">Running<br>on E by<br>Sunday?</div>
+    <div class="p" style="margin-top:30px">Work, kids, bad sleep. The week drains the tank. <b>You don't drive 5,000 miles without an oil change.</b></div>
+    <svg viewBox="0 0 600 370" style="display:block;width:680px;margin:70px auto 0">
+      <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#FF3B3B"/><stop offset=".5" stop-color="#FFC233"/><stop offset="1" stop-color="#2EE88A"/></linearGradient></defs>
+      <path d="M60 300 A240 240 0 0 1 540 300" fill="none" stroke="url(#gg)" stroke-width="26" stroke-linecap="round" opacity=".35"/>
+      <path d="M60 300 A240 240 0 0 1 100 165" fill="none" stroke="#FF3B3B" stroke-width="26" stroke-linecap="round"/>
+      <g font-family="Anton" font-size="56" text-anchor="middle"><text x="60" y="365" fill="#FF3B3B">E</text><text x="540" y="365" fill="#fff" opacity=".5">F</text></g>
+      <line x1="300" y1="300" x2="120" y2="230" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="300" cy="300" r="26" fill="#fff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 JACKHAMMER vs PRESS -->
+<section class="f" id="f3" style="background:linear-gradient(170deg,#3A10A8 0%,#1B2FB8 55%,#0A0620 100%)">
+  <div class="safe">
+    <div class="tag" style="color:#B8C6FF">Why the VersaClimber</div>
+    <div class="h" style="font-size:118px;margin-top:30px">Running is a<br><span style="color:#B8C6FF">jackhammer.</span><br>The climb is a<br><span class="m glow">hydraulic press.</span></div>
+    <div class="p" style="margin-top:30px">All the power. <b>None of the pounding.</b></div>
+    <svg viewBox="0 0 920 420" style="display:block;width:920px;margin-top:60px">
+      <g font-size="30" font-weight="800" fill="#fff" letter-spacing="2"><text x="0" y="40">IMPACT ON YOUR KNEES</text></g>
+      <text x="0" y="120" font-size="34" font-weight="700" fill="#B8C6FF">Running</text>
+      <rect x="230" y="85" width="640" height="48" rx="24" fill="#fff" fill-opacity=".15"/><rect x="230" y="85" width="560" height="48" rx="24" fill="#B8C6FF"/>
+      <text x="0" y="220" font-size="34" font-weight="700" fill="#B8C6FF">Walking</text>
+      <rect x="230" y="185" width="640" height="48" rx="24" fill="#fff" fill-opacity=".15"/><rect x="230" y="185" width="250" height="48" rx="24" fill="#B8C6FF"/>
+      <text x="0" y="320" font-size="34" font-weight="800" fill="#FF2E9A">Climbing</text>
+      <rect x="230" y="285" width="640" height="48" rx="24" fill="#fff" fill-opacity=".15"/><rect x="230" y="285" width="110" height="48" rx="24" fill="#FF2E9A"/>
+      <text x="0" y="400" font-size="24" font-weight="600" fill="#fff" fill-opacity=".55">Illustration: your feet never leave the pedals, so there's no landing.</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 ASK (poll goes in the clear band) -->
+<section class="f" id="f4">
+  <img class="bg" src="me-lean.png" style="object-position:50% 0%">
+  <div class="ov" style="background:linear-gradient(180deg,rgba(10,6,32,.55) 0%,rgba(10,6,32,.15) 30%,rgba(43,91,255,.55) 58%,rgba(10,6,32,.95) 80%)"></div>
+  <div class="safe" style="display:flex;flex-direction:column;justify-content:flex-end">
+    <div class="h" style="font-size:118px">When did your body<br><span class="m glow">last get a tune-up?</span></div>
+    <div style="height:300px"></div>
+  </div>
+</section>
+
+<!-- 5 CLOSE -->
+<section class="f" id="f5" style="background:linear-gradient(165deg,#FF2E9A 0%,#7A2CFF 50%,#2B5BFF 100%)">
+  <div class="safe" style="text-align:center">
+    <img src="me-head.png" style="width:300px;height:300px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:10px solid #fff;display:block;margin:0 auto">
+    <div class="tag" style="margin-top:36px">Your first Sunday's on me</div>
+    <div class="h" style="font-size:110px;margin-top:30px">Reply</div>
+    <div class="h" style="font-size:220px;background:#fff;color:#5A1FD0;display:inline-block;padding:20px 60px 10px;margin-top:12px;border-radius:14px">FREE</div>
+    <div class="p" style="margin-top:34px">and I'll send you a <b>guest pass.</b></div>
+    <div style="margin:50px auto 0;width:860px;background:#0A0620;border-radius:20px;padding:30px 36px;text-align:left;display:flex;gap:28px;align-items:center">
+      <div style="background:linear-gradient(160deg,var(--v),var(--b));border-radius:12px;padding:16px 22px;text-align:center"><div class="h" style="font-size:26px;opacity:.8">Every</div><div class="h" style="font-size:56px">SUN</div></div>
+      <div><div class="h" style="font-size:56px">8:15 · 9:15 AM</div><div style="font:700 28px/1.3 Inter;margin-top:6px;color:#FF2E9A">XCLIMB + Strength · Xcore Studios</div></div>
+    </div>
+  </div>
+</section>
+</body></html>
