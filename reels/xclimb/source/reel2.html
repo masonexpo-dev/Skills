@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(fonts/InstrumentSerif-400-italic.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/InterTight-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0620;font-family:Inter,sans-serif;color:#fff}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.bgimg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.ov{position:absolute;inset:0}
+.card{position:absolute;left:70px;top:300px;max-width:760px;background:#FF2E9A;padding:22px 30px 14px;border-radius:14px;font:400 88px/1 Anton;text-transform:uppercase;transform-origin:left center;box-shadow:0 20px 60px rgba(255,46,154,.45)}
+.card.blue{background:#2B5BFF;box-shadow:0 20px 60px rgba(43,91,255,.45)} .card.red{background:#FF3B3B} .card.green{background:#18C474}
+.chip{position:absolute;left:70px;font:400 80px/1 Anton;text-transform:uppercase;padding:14px 26px 8px;border-radius:12px;border:4px solid #fff;opacity:0}
+/* C9 staircase */
+#stair{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.sl{position:absolute;white-space:nowrap}
+.sw{display:inline-block;font:800 58px/1 'Inter Tight';letter-spacing:-.01em;text-shadow:0 4px 16px rgba(0,0,0,.8);margin-right:16px;opacity:0}
+.kw{font:400 118px/0.95 'Instrument Serif';font-style:italic;color:#E9F1FF;letter-spacing:0;text-shadow:0 0 30px rgba(170,200,255,.45),0 4px 16px rgba(0,0,0,.7);position:relative}
+.ul{position:absolute;left:0;bottom:-10px;height:7px;background:linear-gradient(90deg,#FF2E9A,#7A2CFF);border-radius:4px;width:0}
+/* H10 */
+#h10{position:absolute;left:0;right:0;top:240px;text-align:center}
+#h10 .a{font:800 112px/1 'Inter Tight';letter-spacing:-.02em;text-transform:uppercase}
+#h10 .b{font:400 96px/1 'Instrument Serif';font-style:italic;text-transform:uppercase;letter-spacing:.04em;margin-top:6px;color:#FF2E9A}
+/* V15 */
+.noti{position:absolute;left:70px;width:760px;height:150px;border-radius:38px;background:rgba(245,245,250,.86);backdrop-filter:blur(20px);color:#111;display:flex;gap:24px;align-items:center;padding:0 30px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.noti .ic{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font-size:48px;flex:none}
+.noti .t1{font:700 26px Inter;color:#555;display:flex;justify-content:space-between;width:560px}
+.noti .t2{font:700 34px/1.2 Inter;margin-top:6px}
+/* V14 */
+.wid{position:absolute;left:150px;top:560px;width:780px;background:#fff;color:#111;border-radius:48px;padding:40px 46px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform-origin:center}
+.wid .d{font:700 34px Inter;color:#FF3B30;letter-spacing:.05em}
+.wid .n{font:400 150px/1 'Inter Tight';font-weight:800;margin:4px 0 20px}
+.ev{display:flex;gap:18px;align-items:stretch;margin-top:16px;opacity:0}
+.ev .bar{width:10px;border-radius:5px;background:#7A2CFF}
+.ev .tt{font:800 40px Inter}.ev .ss{font:600 28px Inter;color:#666;margin-top:4px}
+/* V17 */
+.cta{position:absolute;left:140px;top:620px;width:800px;height:470px;border-radius:44px;border:14px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75) border-box;color:#111;text-align:center;transform-origin:center;padding-top:70px}
+.ring{position:absolute;inset:-12px;border-radius:56px;background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75);z-index:-1}
+.cta .ty{font:700 70px Inter;color:#222;height:80px}
+.cta .kwd{font:400 230px/1 Anton;background:linear-gradient(90deg,#FA7E1E,#D62976,#962FBF,#4F5BD5);-webkit-background-clip:text;color:transparent;margin-top:10px}
+#bar{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#FF2E9A,#7A2CFF,#2B5BFF)}
+#handle{position:absolute;left:70px;top:1450px;font:800 26px Inter;letter-spacing:.12em;opacity:.75}
+</style></head><body>
+<div id="stage"></div><div id="stair"></div>
+<div id="handle">@MASOND_FITNESS</div><div id="bar"></div>
+<script>
+const ease=x=>1-Math.pow(1-x,3), clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const pop=x=>{if(x<=0)return 0;if(x>=1)return 1;const c=2.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let P;
+const OV={violet:'linear-gradient(180deg,rgba(10,6,32,.35),rgba(10,6,32,.05) 25%,rgba(80,20,190,.55) 52%,rgba(10,6,32,.95) 70%)',
+ blue:'linear-gradient(180deg,rgba(6,10,40,.35),rgba(6,10,40,.05) 25%,rgba(43,91,255,.5) 52%,rgba(6,10,40,.95) 70%)',
+ red:'linear-gradient(180deg,rgba(30,0,6,.6),rgba(90,0,14,.65) 45%,rgba(20,0,6,.95) 70%)',
+ dim:'linear-gradient(180deg,rgba(10,6,40,.78),rgba(40,10,120,.72) 45%,rgba(10,6,32,.95) 70%)'};
+const S={
+ hook:`<div style="position:absolute;inset:0;background:#000"></div><img class="hk" src="me-black.png" style="position:absolute;left:90px;top:470px;width:900px;transform-origin:450px 260px"><div style="position:absolute;left:0;right:0;top:1300px;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0),#000 40%)"></div>
+   <div id="h10"><div class="a">Your best week</div><div class="b">starts on Sunday</div></div>`,
+ monday:`<img class="bgimg" src="studio-blue.jpg"><div class="ov" style="background:${OV.dim}"></div><div class="card blue">"I'll start<br>Monday"</div>
+   <div style="position:absolute;left:70px;top:620px;font:400 300px/0.9 Anton;color:transparent;-webkit-text-stroke:6px #fff">MON<svg style="position:absolute;left:-20px;top:40px;width:700px;height:240px" viewBox="0 0 700 240"><line class="strike" x1="0" y1="200" x2="0" y2="40" stroke="#FF3B3B" stroke-width="26" stroke-linecap="round"/></svg></div>`,
+ crash:`<img class="bgimg" src="studio-red.jpg"><div class="ov" style="background:${OV.red}"></div>
+   <div class="noti" data-a="email" style="top:300px"><div class="ic" style="background:#2B8CFF">✉️</div><div><div class="t1"><span>MAIL</span><span>now</span></div><div class="t2">Re: Re: Re: Monday follow-up</div></div></div>
+   <div class="noti" data-a="kids" style="top:470px"><div class="ic" style="background:#34C759">💬</div><div><div class="t1"><span>FAMILY</span><span>now</span></div><div class="t2">Who's picking up the kids??</div></div></div>
+   <div class="noti" data-a="crash" style="top:640px"><div class="ic" style="background:#FF3B30">🔋</div><div><div class="t1"><span>ENERGY</span><span>3:00 PM</span></div><div class="t2">Afternoon crash. 5% left.</div></div></div>`,
+ deposit:`<img class="bgimg" src="me-lean.png" style="object-position:50% 5%"><div class="ov" style="background:${OV.violet}"></div><div class="card green" style="top:640px">Sunday =<br>the deposit</div>`,
+ class:`<img class="bgimg" src="me-dumbbell.png" style="object-position:50% 10%"><div class="ov" style="background:${OV.violet}"></div><div class="card" style="top:640px">XCLIMB<br>+ Strength</div>`,
+ coin:`<div class="ov" style="background:linear-gradient(165deg,#1A0A4A,#3A10A8 60%,#0A0620)"></div><div class="card green">Money in<br>the bank</div>
+   <svg viewBox="0 0 600 600" style="position:absolute;left:230px;top:500px;width:560px"><rect x="120" y="330" width="360" height="220" rx="30" fill="#fff"/><rect x="230" y="320" width="140" height="22" rx="11" fill="#0A0620"/><text x="300" y="480" text-anchor="middle" font-family="Anton" font-size="110" fill="#5A1FD0">SUN</text>
+   <g class="coin"><circle cx="300" cy="120" r="80" fill="#FFC233" stroke="#fff" stroke-width="10"/><text x="300" y="150" text-anchor="middle" font-family="Anton" font-size="90" fill="#8A5A00">$</text></g></svg>`,
+ week:`<div class="ov" style="background:linear-gradient(165deg,#062A2A,#0A3D6B 55%,#0A0620)"></div><div class="card green">The week earns<br>interest</div>
+   <div style="position:absolute;left:70px;right:150px;top:660px;display:flex;gap:16px">${['M','T','W','T','F','S','S'].map((d,i)=>`<div class="day" data-i="${i}" style="flex:1;height:190px;border-radius:16px;border:5px solid #fff;display:grid;place-items:center;font:400 68px Anton">${d}</div>`).join('')}</div>`,
+ drive:`<img class="bgimg" src="studio-purple.jpg"><div class="ov" style="background:${OV.dim}"></div><div class="card red">Don't blow<br>the deposit</div>`,
+ curve:`<div class="ov" style="background:radial-gradient(ellipse at 70% 40%,#2A0E6E,#0A0620 70%)"></div>
+   <svg viewBox="0 0 1080 900" style="position:absolute;left:0;top:240px;width:1080px">
+   <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#2B5BFF"/><stop offset=".6" stop-color="#FF2E9A"/><stop offset="1" stop-color="#2EE88A"/></linearGradient>
+   <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <g stroke="#fff" stroke-opacity=".08">${[1,2,3,4,5,6].map(i=>`<line x1="70" x2="1010" y1="${i*120}" y2="${i*120}"/>`).join('')}</g>
+   <path class="cv" d="M70 760 L250 740 L400 720 L540 690 L660 640 L760 560 L850 430 L920 300 L990 150" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+   <circle class="tip" r="22" fill="#2EE88A" filter="url(#gl)" cx="70" cy="760"/>
+   <text class="lbl" x="990" y="110" text-anchor="end" font-family="Anton" font-size="84" fill="#2EE88A" opacity="0" filter="url(#gl)">COMPOUND</text>
+   <g font-size="26" font-weight="800" fill="#fff" fill-opacity=".7"><text x="70" y="810">SUNDAY 1</text><text x="1010" y="810" text-anchor="end">SUNDAY 52</text></g></svg>`,
+ rung:`<img class="bgimg" src="studio-wide.jpg"><div class="ov" style="background:${OV.dim}"></div>
+   <div class="chip" data-i="0" style="top:320px">Stairs ✓</div><div class="chip" data-i="1" style="top:470px">Groceries ✓</div><div class="chip" data-i="2" style="top:620px">One trip ✓</div>`,
+ cal:`<img class="bgimg" src="me-black.png" style="filter:blur(26px) brightness(.45)"><div class="ov" style="background:linear-gradient(165deg,rgba(58,16,168,.55),rgba(10,6,32,.7))"></div>
+   <div class="wid"><div class="d">SUNDAY</div><div class="n">Sun.</div>
+   <div class="ev" data-a="s815"><div class="bar"></div><div><div class="tt">8:15 AM · XCLIMB + Strength</div><div class="ss">Xcore Studios</div></div></div>
+   <div class="ev" data-a="s915"><div class="bar" style="background:#FF2E9A"></div><div><div class="tt">9:15 AM · XCLIMB + Strength</div><div class="ss">Xcore Studios</div></div></div></div>`,
+ cta:`<img class="bgimg" src="me-black.png" style="filter:blur(26px) brightness(.4)"><div class="ov" style="background:linear-gradient(165deg,rgba(255,46,154,.35),rgba(58,16,168,.55),rgba(10,6,32,.75))"></div>
+   <img class="cimg" src="me-black.png" style="position:absolute;left:415px;top:330px;width:250px;height:250px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:8px solid #fff">
+   <div class="cta"><div class="ty"></div><div class="kwd">FREE</div></div>`
+};
+function build(){document.getElementById('stage').innerHTML=P.scenes.map(s=>`<div class="sc" id="sc-${s.id}">${S[s.id]}</div>`).join('');}
+function lines(ph){ // C9: split into stair lines, keyword alone
+ const kwW=ph.kw.split(' ').length; const out=[]; let cur=[];
+ for(let i=0;i<ph.words.length;i++){
+  const clean=ph.words.slice(i,i+kwW).join(' ').replace(/[^\w' -]/g,'').toLowerCase();
+  if(clean===ph.kw.toLowerCase().replace(/[^\w' -]/g,'')){ if(cur.length)out.push(cur); out.push({kw:true,idx:[...Array(kwW).keys()].map(k=>i+k)}); cur=[]; i+=kwW-1; continue;}
+  cur.push(i); if(cur.length>=4){out.push(cur);cur=[];}
+ }
+ if(cur.length)out.push(cur);
+ return out.map(l=>Array.isArray(l)?{kw:false,idx:l}:l);
+}
+let lastPh=-1;
+function drawStair(t,top){
+ const st=document.getElementById('stair');
+ const i=P.phr.findIndex(p=>t>=p.t0&&t<p.t1);
+ if(i<0){st.innerHTML='';lastPh=-1;return;}
+ const ph=P.phr[i];
+ if(i!==lastPh){
+  const L=lines(ph); const H=L.reduce((a,l)=>a+(l.kw?128:76),0); let y=Math.min(top,1440-H), html='';
+  L.forEach((l,k)=>{const x=70+k*58; const h=l.kw?118:66;
+   html+=`<div class="sl" style="left:${x}px;top:${y}px">`+l.idx.map(j=>`<span class="sw ${l.kw?'kw':''}" data-j="${j}">${ph.words[j]}${l.kw&&j===l.idx[l.idx.length-1]?'<span class="ul"></span>':''}</span>`).join('')+'</div>'; y+=h+10;});
+  st.innerHTML=html; lastPh=i;
+ }
+ const fade=clamp((ph.t1-t)/0.15);
+ st.querySelectorAll('.sw').forEach(w=>{const j=+w.dataset.j; const k=pop(clamp((t-ph.times[j]+0.02)/0.22)); w.style.opacity=k>0?Math.min(1,k)*fade:0; w.style.transform=`translateY(${(1-k)*26}px)`;
+   const ul=w.querySelector('.ul'); if(ul) ul.style.width=(ease(clamp((t-ph.times[j]-0.15)/0.35))*100)+'%';});
+}
+function render(t){
+ document.getElementById('bar').style.width=(t/P.total*1080)+'px';
+ let cur=null;
+ for(const s of P.scenes){const el=document.getElementById('sc-'+s.id); const on=t>=s.t0&&t<s.t1; el.style.opacity=on?clamp((t-s.t0)/0.15):0; if(on)cur=s;}
+ const s=cur, el=document.getElementById('sc-'+s.id), lt=t-s.t0, p=clamp(lt/(s.t1-s.t0));
+ const bi=el.querySelector('.bgimg'); if(bi) bi.style.transform=`scale(${1.03+0.09*p})`;
+ const cd=el.querySelector('.card'); if(cd){const k=pop(clamp((lt-0.05)/0.35)); cd.style.transform=`scale(${k}) rotate(${-2+2*k}deg)`;}
+ let capTop=1080;
+ if(s.id==='hook'){el.querySelector('.hk').style.transform=`scale(${1+0.08*ease(p)})`; const h=document.getElementById('h10'); const inn=ease(clamp(lt/0.4)), out=ease(clamp((lt-3.0)/0.5)); h.style.opacity=inn*(1-out); h.style.transform=`translateY(${(1-inn)*30-out*80}px)`; capTop=1160;}
+ if(s.id==='monday'){const k=ease(clamp((lt-0.9)/0.35)); el.querySelector('.strike').setAttribute('x2',k*640);}
+ el.querySelectorAll('.noti').forEach(n=>{const a=P.anchors[n.dataset.a]; const k=pop(clamp((t-a+0.1)/0.35)); n.style.opacity=k>0?1:0; n.style.transform=`translateY(${(1-k)*-260}px)`;});
+ const coin=el.querySelector('.coin'); if(coin){const k=clamp((lt-0.2)/0.7); coin.setAttribute('transform',`translate(0 ${ease(k)*230})`); coin.style.opacity=k>=1?0:1;}
+ el.querySelectorAll('.day').forEach(d=>{const i=+d.dataset.i; const k=clamp((lt-0.4-i*((s.t1-s.t0-0.8)/7))/0.25); d.style.background=k>0?`rgba(46,232,138,${0.15+0.75*k})`:'rgba(255,255,255,.08)'; d.style.color=k>=1?'#0A0620':'#fff'; d.style.borderColor=k>0?'#2EE88A':'#fff'});
+ if(s.id==='curve'){const cv=el.querySelector('.cv'); const a=P.anchors.compound; const k1=ease(clamp(lt/((a-s.t0)+0.1)))*0.55; const k2=ease(clamp((t-a)/0.6))*0.45; const k=k1+k2; cv.setAttribute('stroke-dashoffset',1-k); const pt=cv.getPointAtLength(cv.getTotalLength()*k); const tip=el.querySelector('.tip'); tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); el.querySelector('.lbl').setAttribute('opacity',clamp((t-a-0.4)/0.3));}
+ el.querySelectorAll('.chip').forEach(c=>{const i=+c.dataset.i; const st=(s.t1-s.t0)*(i/3)*0.85+0.15; const k=pop(clamp((lt-st)/0.3)); c.style.opacity=k>0?1:0; c.style.transform=`translateX(${(1-k)*-120}px)`; c.style.background=k>=1?'#fff':'rgba(255,255,255,.14)'; c.style.color=k>=1?'#5A1FD0':'#fff';});
+ const wid=el.querySelector('.wid'); if(wid){wid.style.transform=`scale(${pop(clamp(lt/0.4))})`; el.querySelectorAll('.ev').forEach(e=>{const a=P.anchors[e.dataset.a]; const k=clamp((t-a+0.15)/0.3); e.style.opacity=k; e.style.transform=`translateX(${(1-k)*-40}px)`;});}
+ if(s.id==='cta'){const cta=el.querySelector('.cta'); cta.style.transform=`scale(${pop(clamp(lt/0.4))})`; el.querySelector('.cimg').style.transform=`scale(${pop(clamp((lt-0.1)/0.4))})`;
+   const typed='Comment'.slice(0,Math.max(0,Math.floor((lt-0.35)/0.07))); el.querySelector('.ty').textContent=typed;
+   const kk=pop(clamp((lt-0.95)/0.4)); const kw=el.querySelector('.kwd'); kw.style.transform=`scale(${kk})`; kw.style.opacity=kk>0?1:0; capTop=1160;}
+ drawStair(t,capTop);
+ document.getElementById('handle').style.opacity=(s.id==='hook')?0:.75;
+}
+window.setup=pl=>{P=pl;build();}; window.render=render;
+</script></body></html>
