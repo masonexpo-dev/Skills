@@ -281,7 +281,7 @@ fs.writeFileSync(HTML, html);
     });
     const ftr = p.querySelector('.ftr');
     const ftrTop = ftr ? ftr.getBoundingClientRect().top - pr.top : pr.height;
-    if (p.classList.contains('cta') || p.classList.contains('cover')) bottom = ftrTop; // centered full-bleed pages: no gap check
+    if (['cta', 'cover', 'photo', 'src'].some((c) => p.classList.contains(c))) bottom = ftrTop; // centered full-bleed pages: no gap check
     return { page: i + 1, over, contentBottom: Math.round(bottom), footerTop: Math.round(ftrTop), gap: Math.round(ftrTop - bottom) };
   }));
   console.table(report);
