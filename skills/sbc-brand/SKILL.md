@@ -41,3 +41,11 @@ The reference implementation is `cta_card()` in `tools/edit3.py`.
 
 ## Tools
 `tools/edit.py`, `tools/edit2.py` and `tools/edit3.py` are the Python and ffmpeg pipeline used for the first SBC reel: grade, zoom, C6 captions, H1/X17 behind-head text using a person cutout (rembg `u2net_human_seg`, MIT licence), the L2 split with the B10 diagram and checklist, and the CTA plate. They expect a `fonts/` folder of `.ttf` files next to them, converted from the brand-nat-styles `.woff2` fonts with fontTools. Reuse and adapt them; the timings inside are specific to that reel.
+
+## XCLIMB + Strength promos (Xcore Studios)
+- **Class:** XCLIMB + Strength, in person at Xcore Studios, **Sundays 8:15 AM and 9:15 AM**.
+- **CTA:** "Comment **FREE**" and I'll send you a guest pass.
+- **Look (chosen by the user for this promo):** **black and white only** for every graphic and all lettering. **Anton** for big titles; Inter / Inter Tight for small lines. Footage keeps its colour, with the studio's green pulled back slightly.
+- **Metaphors:** **Oil change** (Sunday class = your body's weekly tune-up; gauge from E to F) and **Sunday deposit** (Sunday is the first deposit; the rest of the week earns interest).
+- **Graphics kit:** a top progress bar, climbing rungs, tilted stickers, a calendar widget with a location pin, an icon checklist, a coin into SUN with a week strip, and a guest-pass ticket. Reference implementation: `tools/edit6.py`.
+- Members in the class footage have agreed to appear.
