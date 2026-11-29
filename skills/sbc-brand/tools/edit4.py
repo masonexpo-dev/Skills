@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edit as E
 import edit2 as E2
 import edit3 as E3
-E2.YELLOW = (255, 255, 255, 255)   # brand rule: spoken-word captions are white; graphics stay orange/white
+E2.CAPTION_COLOR = (255, 255, 255, 255)   # brand rule: spoken-word captions are white; graphics stay orange/white
 from edit import W, H, F, YELLOW as ORANGE, WHITE, X0, X1, text_layer, fade, scale_about, ease_out_back, grade, wrap, fit_font
 
 UP = "/root/.claude/uploads/5a17e0a8-070f-56eb-b09b-8fce569efd5b/"

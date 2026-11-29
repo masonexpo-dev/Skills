@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edit as E
 from edit import W, H, F, YELLOW, WHITE, X0, X1, text_layer, wrap, fit_font, fade, scale_about, ease_out_back, grade, chin
 
+CAPTION_COLOR = YELLOW          # colour of C6 punch lines (brand rule: white)
 _SESSION = None
 def person_mask(src):
     """Soft person mask at source resolution (rembg u2net_human_seg, MIT)."""
@@ -74,7 +75,7 @@ def c6(t, phrases, top_fn, bot):
             prow = bot - y_after - 8
             lines = 2 if prow >= 150 else 1
             f = fit_font(punch, "InterTight-800-normal.ttf", min(104, int(prow / (lines * 1.12))), X1 - X0, lines)
-            pl = text_layer(wrap(punch, f, X1 - X0), f, YELLOW, y_after + 6)[0]
+            pl = text_layer(wrap(punch, f, X1 - X0), f, CAPTION_COLOR, y_after + 6)[0]
             dt = t - pst
             lay = Image.alpha_composite(lay, fade(pl, min(dt / 0.22, 1), blur=14 * max(0, 1 - dt / 0.22)))
         if en - t < 0.15:
