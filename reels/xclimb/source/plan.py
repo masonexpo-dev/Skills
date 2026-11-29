@@ -32,8 +32,30 @@ MEMO={
 (45.22,48.60,"Stairs get easier. Groceries, one trip.","rung"),
 (49.28,52.30,"On Sundays, 8:15 and 9:15.","cal"),
 (53.42,57.90,"Man, you better comment FREE and make your first deposit this Sunday.","cta")])}
+MEMO['memo3']=dict(start=4.95,end=61.75,phrases=[
+(5.04,7.90,"Nobody tells you your best week starts on Sunday.","hook"),
+(8.80,10.50,"Everybody says, \"I'll start Monday.\"","monday"),
+(11.36,12.60,"Then Monday hits, y'all.","crash"),
+(13.02,17.10,"Man, you got them emails, you got them kids, you got 3pm crashes.","crash"),
+(18.04,20.50,"Nah, man, you gotta make that thing happen on Sundays.","deposit"),
+(21.86,22.90,"Sundays are your deposits.","deposit"),
+(23.02,26.40,"XCLIMB plus Strength, that's the answer.","class"),
+(27.16,29.60,"Man, we climb first, then we're gonna lift.","class"),
+(30.28,31.40,"Money in the bank, baby.","coin"),
+(31.72,37.50,"The rest of the week earns interest on what you put in at Xcore.","week"),
+(38.10,40.90,"You ain't blowing it on a Monday drive-thru.","drive"),
+(41.92,43.50,"Stack 'em. It compounds, y'all.","curve"),
+(44.66,47.50,"Stairs get easier. Groceries, one trip.","rung"),
+(48.22,49.10,"You know what I'm talking about.","rung"),
+(50.14,53.10,"Sundays, we're gonna knock it out at 8:15 and 9:15.","cal"),
+(54.12,56.80,"Now, if you guys want a free guest pass, hit me up.","ticket"),
+(57.26,59.80,"Put in that first deposit right on Sundays.","cta"),
+(61.20,61.60,"Comment FREE.","cta")])
+import sys
+ONLY=sys.argv[1:] 
 MAXGAP=0.30; PADA=0.10; PADB=0.14; TAIL=1.6
 for n,cfg in MEMO.items():
+    if ONLY and n not in ONLY: continue
     W=[w for w in json.load(open(n+'.json')) if cfg['start']<=w['s']<=cfg['end']]
     segs=[]
     for w in W:
