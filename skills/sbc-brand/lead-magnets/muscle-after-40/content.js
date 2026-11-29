@@ -7,6 +7,7 @@ module.exports = {
   fileName: 'SBC-40-Plus-Muscle-Playbook.pdf',
   subtitle: '15 moves to build muscle, keep your strength and protect your blood sugar after 40.',
   keyword: 'STRONGER',
+  coach: { name: 'Coach Mason Denham', tagline: '40 More Summers', cover: 'photos/cover.jpg', headshot: 'photos/headshot.jpg' },
 
   intro: {
     stamps: [{ big: '2×', label: 'STRENGTH DAYS A WEEK' }], // optional extra stat tiles on the intro page

@@ -74,9 +74,11 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .cover .tag .fine{max-width:3.2in;text-align:right;line-height:1.45}
 
 /* coach photos */
-.cover .shot{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:center top;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%),linear-gradient(to top,transparent 0%,#000 30%);
-  -webkit-mask-composite:source-in;mask-composite:intersect;opacity:.9}
+.cover .shot{position:absolute;right:0;bottom:0;width:5.1in;height:5.4in;object-fit:cover;object-position:center top;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 80%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.cover.has-shot .sub{max-width:3.3in;font-size:21pt}
+.cover.has-shot .tag .fine{display:none}
 .cover.has-shot h1,.cover.has-shot .sub,.cover.has-shot .chip{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 .cover.has-shot .chip{background:rgba(0,0,0,.55)}
 .cover .coach{font-size:10.5pt;font-weight:600;letter-spacing:.18em;color:#fff;text-transform:uppercase;margin-bottom:.12in}
@@ -231,6 +233,15 @@ fs.writeFileSync(HTML, html);
       let size = parseFloat(getComputedStyle(ln).fontSize);
       while (ln.offsetWidth > max && size > 20) { size -= 1; ln.style.fontSize = size + 'px'; }
     });
+    // Start the cover photo just below the title so no text covers the face.
+    const shot = document.querySelector('.cover .shot');
+    if (shot) {
+      const cov = document.querySelector('.cover').getBoundingClientRect();
+      const top = Math.max(h1.getBoundingClientRect().bottom - cov.top + 14, cov.height * 0.42);
+      shot.style.top = top + 'px';
+      shot.style.bottom = 'auto';
+      shot.style.height = (cov.height - top) + 'px';
+    }
   });
   // Report any page whose content overflows (cut off) or leaves a big empty gap.
   const report = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => {
