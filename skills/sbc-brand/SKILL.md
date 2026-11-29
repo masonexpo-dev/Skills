@@ -10,7 +10,10 @@ Apply these rules on top of whichever editing or scripting skill is running. Whe
 ## Brand
 - **Program:** SBC, Stronger By Choice.
 - **Audience:** people 40+ who want to lose fat, build muscle and control blood sugar, without feeling like they gave up.
-- **Brand colour:** orange **#FF7A1A** (RGB 255, 122, 26). Use it for every highlighted or keyword caption, punch line, payoff word, divider line, chip, tick and glow. Never yellow.
+- **Brand colour:** orange **#FF7A1A** (RGB 255, 122, 26). Never yellow.
+- **Colour rule (set by the user):**
+  - **Captions of spoken words are white**, including the bold punch lines. Make the punch line stand out with size and weight, not colour.
+  - **Graphics and visual text are orange and white:** big title or payoff words, metaphor graphics, icons, panel titles, checklist ticks, chips, divider lines, quote marks, and the CTA plate.
 - **Supporting colours:** white text for the small lines; dark teal or charcoal panels (#10181C to #263438).
 - **Fonts:** Inter Tight 800 for punch words and titles, Inter 500/600 for small lines, Instrument Serif italic for the soft lead-in line. These are in `brand-nat-styles/guide/fonts/`.
 
