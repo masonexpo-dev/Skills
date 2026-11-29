@@ -1,6 +1,6 @@
 # SBC "Lap four" story sequence - 7 frames · CTA 40 STRONG
 
-An example story about who SBC is for. Not a client result: frame 2 is labelled "An example story" and there is no before/after photo.
+An example story about who SBC is for. Not a client result: frame 2 is labelled "An example story" and shows only the "before" half of an AI-generated image, marked "AI illustration". The "after" half is not used anywhere.
 
 1. HOOK - "Stop skipping the track with your girlfriends. Your legs can come back." (hook score 80.0)
 2. STORY - "Picture her." Early 60s, retired after 30 years on her feet. Clothes tighter, stairs longer, stopped meeting her girls at the track.
@@ -17,5 +17,6 @@ Humanizer: 77.9 PASS.
 - "Someone I love": "Love that you're looking out for her. Send her this story, and if she wants a free call, she can reply 40 STRONG to me directly."
 
 ## Keep it honest
-- Keep the "An example story" tag on frame 2.
+- Keep the "An example story" tag and the "AI illustration" note on frame 2.
+- Never add the "after" half to this sequence. That would turn the example into a fake result.
 - When a real client gets a result like this, swap in her real story and photo (with her written OK) and drop the tag.
