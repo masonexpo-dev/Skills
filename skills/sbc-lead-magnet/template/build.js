@@ -54,6 +54,7 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .brand .nm{font-size:10.5pt;font-weight:600;letter-spacing:.22em}
 .chip{align-self:flex-start;display:inline-block;margin-top:1.15in;border:1.5px solid var(--o);color:var(--o);font-weight:600;font-size:10pt;letter-spacing:.2em;padding:.07in .16in;border-radius:99px;position:relative}
 .cover h1{font-size:96pt;line-height:.88;margin-top:.28in;position:relative}
+.cover h1 .ln{display:block;white-space:nowrap;width:max-content}
 .cover h1 .l2{color:var(--o);font-size:118pt}
 .cover .sub{font-size:24pt;line-height:1.2;margin-top:.34in;max-width:6.2in;color:#E9ECEC}
 .cover .bar{width:1.3in;height:6px;background:var(--o);margin-top:.4in;border-radius:3px}
@@ -121,6 +122,8 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .src .body{padding:.3in .6in 0}
 .src h2{font-size:34pt}
 .src ol{margin-top:.22in;padding-left:.3in}
+.src ol.many{columns:2;column-gap:.32in}
+.src ol.many li{font-size:8.3pt;break-inside:avoid}
 .src li{font-size:9.6pt;line-height:1.45;margin-top:.085in;color:#2A373C;word-break:break-word}
 .src li::marker{color:var(--o);font-weight:600}
 .disc{margin-top:.3in;background:var(--soft);border-radius:.14in;padding:.2in .26in;font-size:9.6pt;line-height:1.5;color:#3A474C}
@@ -133,7 +136,7 @@ const footer = () => `<div class="ftr"><div>Stronger By Choice · for 40+</div><
 const cover = `<section class="page cover">
   <div class="brand"><div class="badge">SBC</div><div class="nm">STRONGER BY CHOICE</div></div>
   <div class="chip">FREE GUIDE · FOR MEN &amp; WOMEN 40+</div>
-  <h1 class="tight">${esc(C.title[0])}<br><span class="l2">${esc(C.title[1])}</span><br>${esc(C.title[2])}</h1>
+  <h1 class="tight"><span class="ln">${esc(C.title[0])}</span><span class="ln l2">${esc(C.title[1])}</span><span class="ln">${esc(C.title[2])}</span></h1>
   <div class="bar"></div>
   <div class="sub serif">${esc(C.subtitle)}</div>
   <div class="tag"><div class="who">LOSE FAT<br>BUILD MUSCLE<br>CONTROL BLOOD SUGAR</div>
@@ -168,7 +171,7 @@ const cta = `<section class="page cta">
 
 const sources = `<section class="page src">${header(TOTAL)}
   <div class="body"><h2 class="tight">Sources</h2>
-  <ol>${C.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+  <ol class="${C.sources.length > 12 ? 'many' : ''}">${C.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
   <div class="disc"><b>Important:</b> This guide is for general education and is not medical advice. Talk with your doctor before starting a new exercise program, changing your diet or taking supplements, especially if you have diabetes, heart or kidney disease, take medication, or are recovering from an injury. Results vary. The research cited describes average findings in study groups and does not promise any individual result.</div>
   </div>${footer()}</section>`;
 
@@ -181,6 +184,15 @@ fs.writeFileSync(HTML, html);
   const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
   await page.goto('file://' + HTML);
   await page.evaluate(() => document.fonts.ready);
+  // Shrink any cover title line that is wider than the cover's text column.
+  await page.evaluate(() => {
+    const h1 = document.querySelector('.cover h1');
+    const max = h1.clientWidth;
+    h1.querySelectorAll('.ln').forEach((ln) => {
+      let size = parseFloat(getComputedStyle(ln).fontSize);
+      while (ln.offsetWidth > max && size > 20) { size -= 1; ln.style.fontSize = size + 'px'; }
+    });
+  });
   // Report any page whose content overflows (cut off) or leaves a big empty gap.
   const report = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => {
     const pr = p.getBoundingClientRect();

@@ -62,7 +62,8 @@ The build prints a per-page table and then either `PAGE CHECK OK` or `CHECK page
 - **Cut off:** shorten `why` or a step first. Then shorten the title (keep it to 2 lines) or `statLabel`.
 - **Empty bottom:** the step cards already stretch to fill the space. If a page still has a gap, lengthen the `why` text or make the steps more specific. Don't add filler.
 - **Two-line `stat`:** shorten it (`20 wks`, `~80%`, `1.0–1.2 g`).
-- **Sources page overflow:** trim the URLs, or merge two citations for the same stat into one entry.
+- **Sources page overflow:** more than 12 sources switch to two smaller columns automatically. If it still overflows, trim the URLs or merge two citations for the same stat into one entry.
+- **Long cover title lines** shrink automatically to fit on one line. Keep each line to about 14 characters so the type stays big.
 
 ## 5. Deliver
 
