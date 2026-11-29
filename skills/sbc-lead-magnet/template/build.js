@@ -100,6 +100,16 @@ body.dark .meet .who{color:#9AA5A9}
 .photo .cap .l{font-size:44pt;line-height:1;margin-top:.12in}
 .photo .cap .w{margin-top:.24in;font-size:10.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9DFE0}
 .photo .cap .bar{width:1.1in;height:6px;background:var(--o);border-radius:3px;margin-top:.22in}
+/* custom pages */
+.custom .xbody{padding:.3in .6in 0;flex:1;display:flex;flex-direction:column}
+.xk{font-size:20pt;color:var(--o)}
+.xt{font-size:36pt;line-height:1.02;margin-top:.06in}
+.xd{font-size:12.5pt;line-height:1.5;color:#E4E8E9;margin-top:.14in}
+.xnote{font-size:9pt;line-height:1.45;color:#9AA5A9;margin-top:auto;padding-top:.14in}
+.xnote sup{color:var(--o)}
+.xpanel{background:#161C1F;box-shadow:inset 0 0 0 1px #2A3236;border-radius:.2in;padding:.26in .3in}
+.xh{font-family:'Inter';font-weight:600;font-size:10pt;letter-spacing:.2em;color:var(--o);text-transform:uppercase}
+.xsub{font-size:10.5pt;color:#B8C2C5;margin-top:.04in}
 /* intro */
 .intro .body{padding:.35in .6in 0}
 .intro .lead{font-size:34pt;line-height:1.05;margin-top:.18in}
@@ -210,7 +220,11 @@ const photoPage = (pp) => {
 };
 // photoPages: [{ src, after: <number of plays before it>, kicker, line }]
 const PHOTO_PAGES = C.photoPages || [];
-const photosAfter = (n) => PHOTO_PAGES.filter((pp) => (pp.after || 0) === n).map(photoPage).join('');
+// extraPages: [{ after, html }] - custom content pages (charts, diagrams, food) wrapped with header + footer.
+const EXTRA_PAGES = C.extraPages || [];
+const extraPage = (xp) => `<section class="page custom">${header()}<div class="xbody">${xp.html}</div>${footer()}</section>`;
+const photosAfter = (n) => PHOTO_PAGES.filter((pp) => (pp.after || 0) === n).map(photoPage).join('')
+  + EXTRA_PAGES.filter((xp) => (xp.after || 0) === n).map(extraPage).join('');
 const sectionPages = C.sections.map((s, i) => `<section class="page sec">${header()}
   <div class="top"><div class="num tight">${pad(i + 1)}</div><div class="ttl tight"><small>PLAY ${i + 1} OF ${C.sections.length}</small>${esc(s.title)}</div></div>
   <div class="statbox"><div class="big tight">${esc(s.stat)}</div><div class="lbl">${esc(s.statLabel)}${s.src.length ? ` <sup>[${s.src.join(', ')}]</sup>` : ''}</div></div>

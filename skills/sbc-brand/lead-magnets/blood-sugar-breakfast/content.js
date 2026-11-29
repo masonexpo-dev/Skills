@@ -12,6 +12,12 @@ module.exports = {
     { src: 'photos/lean.jpg', after: 0, kicker: 'Let\'s get to work.', line: 'WIN THE MORNING. WIN THE DAY.' },
     { src: 'photos/dumbbells.jpg', after: 11, kicker: 'Breakfast is half the game.', line: 'MUSCLE IS YOUR GAS TANK.' },
   ],
+  extraPages: [
+    { after: 4, html: require('./pages/order.js') },
+    { after: 10, html: require('./pages/risk.js') },
+    { after: 14, html: require('./pages/plate.js') },
+    { after: 15, html: require('./pages/lineup.js') },
+  ],
 
   intro: {
     stamps: [{ big: '8 in 10', label: 'WITH PREDIABETES DON\'T KNOW IT' }],
