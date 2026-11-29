@@ -8,6 +8,10 @@ module.exports = {
   subtitle: '15 moves to build muscle, keep your strength and protect your blood sugar after 40.',
   keyword: 'STRONGER',
   coach: { name: 'Coach Mason Denham', tagline: '40 More Summers', cover: 'photos/cover.jpg', headshot: 'photos/headshot.jpg' },
+  photoPages: [
+    { src: 'photos/dumbbells.jpg', after: 0, kicker: 'Let\'s get to work.', line: 'EVERY REP IS A DEPOSIT.' },
+    { src: 'photos/lean.jpg', after: 8, kicker: 'Halfway there, big dog.', line: 'STRONGER IS A CHOICE.' },
+  ],
 
   intro: {
     stamps: [{ big: '2×', label: 'STRENGTH DAYS A WEEK' }], // optional extra stat tiles on the intro page

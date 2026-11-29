@@ -33,7 +33,6 @@ const CTA = Object.assign({
 }, C.cta || {});
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pad = (n) => String(n).padStart(2, '0');
-const TOTAL = C.sections.length + 4; // cover, intro, sections, CTA, sources
 
 const css = `
 @font-face{font-family:'Inter Tight';font-weight:800;src:url(${FONTS}/InterTight-800-normal.woff2)}
@@ -92,6 +91,15 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .meet .who{font-size:9.5pt;font-weight:600;letter-spacing:.18em;color:var(--mute);margin-top:.04in;text-transform:uppercase}
 body.dark .meet .who{color:#9AA5A9}
 .cta .face{width:1.35in;height:1.35in;border-radius:50%;object-fit:cover;object-position:center top;box-shadow:0 0 0 5px var(--o);margin-bottom:.3in}
+/* full-page photo spreads */
+.photo{background:#000}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,0) 55%)}
+.photo .cap{position:absolute;left:.6in;right:.6in;bottom:.6in;z-index:2;color:#fff}
+.photo .cap .k{font-size:22pt;color:var(--o)}
+.photo .cap .l{font-size:44pt;line-height:1;margin-top:.12in}
+.photo .cap .w{margin-top:.24in;font-size:10.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9DFE0}
+.photo .cap .bar{width:1.1in;height:6px;background:var(--o);border-radius:3px;margin-top:.22in}
 /* intro */
 .intro .body{padding:.35in .6in 0}
 .intro .lead{font-size:34pt;line-height:1.05;margin-top:.18in}
@@ -170,7 +178,7 @@ body.dark .statbox,body.dark .how{background:#161C1F;box-shadow:inset 0 0 0 1px 
 .disc b{color:var(--ink)}
 `;
 
-const header = (n) => `<div class="hdr"><div><b>SBC</b>${esc(SHORT)}</div><div>${pad(n)} / ${pad(TOTAL)}</div></div>`;
+const header = () => `<div class="hdr"><div><b>SBC</b>${esc(SHORT)}</div><div>@@N@@ / @@T@@</div></div>`;
 const footer = () => `<div class="ftr"><div>Stronger By Choice · for 40+</div><div class="dm">DM me <span>${C.keyword}</span> on Instagram</div></div>`;
 
 const cover = `<section class="page cover${COVER_PHOTO ? ' has-shot' : ''}">${COVER_PHOTO ? `<img class="shot" src="${COVER_PHOTO}">` : ''}
@@ -184,7 +192,7 @@ const cover = `<section class="page cover${COVER_PHOTO ? ' has-shot' : ''}">${CO
   <div class="fine">${C.sections.length} plays · 4 action steps each · real research, sources on the last page</div></div>
 </section>`;
 
-const intro = `<section class="page intro">${header(2)}
+const intro = `<section class="page intro">${header()}
   <div class="body${HEADSHOT ? ' has-meet' : ''}">
     ${HEADSHOT ? `<div class="meet"><img src="${HEADSHOT}"><div><div class="serif o" style="font-size:20pt">Real talk before we start</div>${COACH_LINE ? `<div class="who">${esc(COACH_LINE)}</div>` : ''}</div></div>` : '<div class="serif o" style="font-size:20pt">Real talk before we start</div>'}
     <div class="lead tight">${esc(C.intro.lead)}</div>
@@ -193,14 +201,25 @@ const intro = `<section class="page intro">${header(2)}
     <div class="stamp"><div><b>${C.sections.length}</b><span>PLAYS</span></div><div><b>${C.sections.length * 4}</b><span>ACTION STEPS</span></div>${STAMPS.map((x) => `<div><b>${esc(x.big)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
   </div>${footer()}</section>`;
 
-const sections = C.sections.map((s, i) => `<section class="page sec">${header(i + 3)}
+const photoPage = (pp) => {
+  const src = photo(pp.src);
+  if (!src) return '';
+  return `<section class="page photo"><img src="${src}"><div class="cap">
+    ${pp.kicker ? `<div class="k serif">${esc(pp.kicker)}</div>` : ''}<div class="l tight">${esc(pp.line)}</div>
+    <div class="bar"></div>${COACH_LINE ? `<div class="w">${esc(COACH_LINE)}</div>` : ''}</div></section>`;
+};
+// photoPages: [{ src, after: <number of plays before it>, kicker, line }]
+const PHOTO_PAGES = C.photoPages || [];
+const photosAfter = (n) => PHOTO_PAGES.filter((pp) => (pp.after || 0) === n).map(photoPage).join('');
+const sectionPages = C.sections.map((s, i) => `<section class="page sec">${header()}
   <div class="top"><div class="num tight">${pad(i + 1)}</div><div class="ttl tight"><small>PLAY ${i + 1} OF ${C.sections.length}</small>${esc(s.title)}</div></div>
   <div class="statbox"><div class="big tight">${esc(s.stat)}</div><div class="lbl">${esc(s.statLabel)}${s.src.length ? ` <sup>[${s.src.join(', ')}]</sup>` : ''}</div></div>
   <div class="why"><h4 class="tight">WHY IT MATTERS</h4><p>${esc(s.why)}</p></div>
   <div class="steps"><h4 class="tight">DO THIS TODAY</h4>
     ${s.steps.map((t, j) => `<div class="step"><div class="box"></div><div class="n">${j + 1}</div><p>${esc(t)}</p></div>`).join('')}
   </div>
-  <div class="punch"><div class="q">“</div><p>${esc(s.punch)}</p></div>${footer()}</section>`).join('');
+  <div class="punch"><div class="q">“</div><p>${esc(s.punch)}</p></div>${footer()}</section>`);
+const sections = photosAfter(0) + sectionPages.map((pg, i) => pg + photosAfter(i + 1)).join('');
 
 const cta = `<section class="page cta">
   ${HEADSHOT ? `<img class="face" src="${HEADSHOT}">` : ''}<div class="kick serif">${esc(CTA.kicker)}</div>
@@ -210,13 +229,19 @@ const cta = `<section class="page cta">
   <div class="sig">${COACH.name ? esc(COACH.name.toUpperCase()) + ' · ' : ''}SBC · STRONGER BY CHOICE</div>
 </section>`;
 
-const sources = `<section class="page src">${header(TOTAL)}
+const sources = `<section class="page src">${header()}
   <div class="body"><h2 class="tight">Sources</h2>
   <ol class="${C.sources.length > 12 ? 'many' : ''}">${C.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
   <div class="disc"><b>Important:</b> This guide is for general education and is not medical advice. Talk with your doctor before starting a new exercise program, changing your diet or taking supplements, especially if you have diabetes, heart or kidney disease, take medication, or are recovering from an injury. Results vary. The research cited describes average findings in study groups and does not promise any individual result.</div>
   </div>${footer()}</section>`;
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body class="${C.theme === 'light' ? '' : 'dark'}">${cover}${intro}${sections}${cta}${sources}</body></html>`;
+let html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body class="${C.theme === 'light' ? '' : 'dark'}">${cover}${intro}${sections}${cta}${sources}</body></html>`;
+// Number pages in order: every page counts, headers show "NN / TOTAL".
+const TOTAL = (html.match(/<section class="page/g) || []).length;
+{
+  let n = 0;
+  html = html.replace(/<section class="page[^]*?(?=<section class="page|<\/body>)/g, (pg) => { n += 1; return pg.replace('@@N@@', pad(n)).replace('@@T@@', pad(TOTAL)); });
+}
 const HTML = path.join(OUT_DIR, 'playbook.html');
 fs.writeFileSync(HTML, html);
 

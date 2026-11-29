@@ -8,6 +8,10 @@ module.exports = {
   subtitle: '17 things that knock adults 40+ off track, and the exact move that gets you back on.',
   keyword: 'CONTROL',
   coach: { name: 'Coach Mason Denham', tagline: '40 More Summers', cover: 'photos/cover.jpg', headshot: 'photos/headshot.jpg' },
+  photoPages: [
+    { src: 'photos/lean.jpg', after: 0, kicker: 'Let\'s get to work.', line: 'REAL LIFE IS THE WORKOUT.' },
+    { src: 'photos/dumbbells.jpg', after: 9, kicker: 'Halfway there, big dog.', line: 'PROGRESS BEATS PERFECT.' },
+  ],
 
   intro: {
     stamps: [{ big: '34%', label: 'HIT THE WEEKLY ACTIVITY TARGET' }],
