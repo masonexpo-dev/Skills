@@ -14,6 +14,17 @@ const FONTS = 'file://' + path.join(__dirname, 'fonts');
 const SHORT = C.shortTitle || C.title.join(' ');
 const OUT_PDF = path.join(OUT_DIR, C.fileName || 'SBC-Lead-Magnet.pdf');
 const STAMPS = C.intro.stamps || [];
+// Optional coach photos, paths relative to the content file. Missing files are skipped.
+const COACH = C.coach || {};
+const photo = (rel) => {
+  if (!rel) return '';
+  const f = path.resolve(OUT_DIR, rel);
+  if (!fs.existsSync(f)) { console.warn('photo not found, skipped:', rel); return ''; }
+  return 'file://' + f;
+};
+const COVER_PHOTO = photo(COACH.cover);
+const HEADSHOT = photo(COACH.headshot);
+const COACH_LINE = [COACH.name, COACH.tagline].filter(Boolean).join(' · ');
 const CTA = Object.assign({
   kicker: "You read the playbook. Now let's run it together.",
   headline: ['READY TO GET', 'STRONGER?'],
@@ -62,6 +73,23 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .cover .tag .who{font-weight:600;color:#fff;font-size:12pt;letter-spacing:.06em;line-height:1.6}
 .cover .tag .fine{max-width:3.2in;text-align:right;line-height:1.45}
 
+/* coach photos */
+.cover .shot{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:center top;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%),linear-gradient(to top,transparent 0%,#000 30%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;opacity:.9}
+.cover.has-shot h1,.cover.has-shot .sub,.cover.has-shot .chip{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.cover.has-shot .chip{background:rgba(0,0,0,.55)}
+.cover .coach{font-size:10.5pt;font-weight:600;letter-spacing:.18em;color:#fff;text-transform:uppercase;margin-bottom:.12in}
+.meet{display:flex;align-items:center;gap:.22in}
+.intro .body.has-meet{padding-top:.22in}
+.intro .has-meet .lead{margin-top:.12in}
+.intro .has-meet p{margin-top:.16in}
+.intro .has-meet .how{margin-top:.3in}
+.intro .has-meet .stamp{margin-top:.26in}
+.meet img{width:.95in;height:.95in;border-radius:50%;object-fit:cover;object-position:center top;box-shadow:0 0 0 3px var(--o)}
+.meet .who{font-size:9.5pt;font-weight:600;letter-spacing:.18em;color:var(--mute);margin-top:.04in;text-transform:uppercase}
+body.dark .meet .who{color:#9AA5A9}
+.cta .face{width:1.35in;height:1.35in;border-radius:50%;object-fit:cover;object-position:center top;box-shadow:0 0 0 5px var(--o);margin-bottom:.3in}
 /* intro */
 .intro .body{padding:.35in .6in 0}
 .intro .lead{font-size:34pt;line-height:1.05;margin-top:.18in}
@@ -143,19 +171,20 @@ body.dark .statbox,body.dark .how{background:#161C1F;box-shadow:inset 0 0 0 1px 
 const header = (n) => `<div class="hdr"><div><b>SBC</b>${esc(SHORT)}</div><div>${pad(n)} / ${pad(TOTAL)}</div></div>`;
 const footer = () => `<div class="ftr"><div>Stronger By Choice · for 40+</div><div class="dm">DM me <span>${C.keyword}</span> on Instagram</div></div>`;
 
-const cover = `<section class="page cover">
+const cover = `<section class="page cover${COVER_PHOTO ? ' has-shot' : ''}">${COVER_PHOTO ? `<img class="shot" src="${COVER_PHOTO}">` : ''}
   <div class="brand"><div class="badge">SBC</div><div class="nm">STRONGER BY CHOICE</div></div>
   <div class="chip">FREE GUIDE · FOR MEN &amp; WOMEN 40+</div>
   <h1 class="tight"><span class="ln">${esc(C.title[0])}</span><span class="ln l2">${esc(C.title[1])}</span><span class="ln">${esc(C.title[2])}</span></h1>
   <div class="bar"></div>
   <div class="sub serif">${esc(C.subtitle)}</div>
-  <div class="tag"><div class="who">LOSE FAT<br>BUILD MUSCLE<br>CONTROL BLOOD SUGAR</div>
+  ${COACH_LINE ? `<div class="coach" style="margin-top:auto;position:relative">${esc(COACH_LINE)}</div>` : ''}
+  <div class="tag"${COACH_LINE ? ' style="margin-top:0"' : ''}><div class="who">LOSE FAT<br>BUILD MUSCLE<br>CONTROL BLOOD SUGAR</div>
   <div class="fine">${C.sections.length} plays · 4 action steps each · real research, sources on the last page</div></div>
 </section>`;
 
 const intro = `<section class="page intro">${header(2)}
-  <div class="body">
-    <div class="serif o" style="font-size:20pt">Real talk before we start</div>
+  <div class="body${HEADSHOT ? ' has-meet' : ''}">
+    ${HEADSHOT ? `<div class="meet"><img src="${HEADSHOT}"><div><div class="serif o" style="font-size:20pt">Real talk before we start</div>${COACH_LINE ? `<div class="who">${esc(COACH_LINE)}</div>` : ''}</div></div>` : '<div class="serif o" style="font-size:20pt">Real talk before we start</div>'}
     <div class="lead tight">${esc(C.intro.lead)}</div>
     ${C.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
     <div class="how"><h3 class="tight">HOW TO USE THIS PLAYBOOK</h3><ol>${C.intro.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></div>
@@ -172,11 +201,11 @@ const sections = C.sections.map((s, i) => `<section class="page sec">${header(i 
   <div class="punch"><div class="q">“</div><p>${esc(s.punch)}</p></div>${footer()}</section>`).join('');
 
 const cta = `<section class="page cta">
-  <div class="kick serif">${esc(CTA.kicker)}</div>
+  ${HEADSHOT ? `<img class="face" src="${HEADSHOT}">` : ''}<div class="kick serif">${esc(CTA.kicker)}</div>
   <h2 class="tight">${esc(CTA.headline[0])}<br><span class="o">${esc(CTA.headline[1])}</span></h2>
   <div class="card"><div class="t">DM ME ON INSTAGRAM</div><div class="k tight">${C.keyword}</div><div class="t2">${CTA.promise}</div></div>
   <div class="what">${CTA.body}</div>
-  <div class="sig">SBC · STRONGER BY CHOICE</div>
+  <div class="sig">${COACH.name ? esc(COACH.name.toUpperCase()) + ' · ' : ''}SBC · STRONGER BY CHOICE</div>
 </section>`;
 
 const sources = `<section class="page src">${header(TOTAL)}
