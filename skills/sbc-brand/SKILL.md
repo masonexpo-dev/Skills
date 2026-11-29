@@ -49,3 +49,6 @@ The reference implementation is `cta_card()` in `tools/edit3.py`.
 - **Metaphors:** **Oil change** (Sunday class = your body's weekly tune-up; gauge from E to F) and **Sunday deposit** (Sunday is the first deposit; the rest of the week earns interest).
 - **Graphics kit:** a top progress bar, climbing rungs, tilted stickers, a calendar widget with a location pin, an icon checklist, a coin into SUN with a week strip, and a guest-pass ticket. Reference implementation: `tools/edit6.py`.
 - Members in the class footage have agreed to appear.
+
+## Lead magnets
+PDF lead magnets (free guides people get by DMing a keyword) are built with the **sbc-lead-magnet** skill. Finished ones live in `lead-magnets/<topic>/`. The first is `lead-magnets/muscle-after-40/` (keyword STRONGER).

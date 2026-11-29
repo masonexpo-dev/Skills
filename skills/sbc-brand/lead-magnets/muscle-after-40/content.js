@@ -2,11 +2,14 @@
 // Every stat carries a source number that maps to SOURCES below.
 
 module.exports = {
-  title: ['THE 40+', 'MUSCLE', 'PLAYBOOK'],
+  title: ['THE 40+', 'MUSCLE', 'PLAYBOOK'],   // cover lines; the middle one is orange
+  shortTitle: 'The 40+ Muscle Playbook',     // page header + PDF title
+  fileName: 'SBC-40-Plus-Muscle-Playbook.pdf',
   subtitle: '15 moves to build muscle, keep your strength and protect your blood sugar after 40.',
   keyword: 'STRONGER',
 
   intro: {
+    stamps: [{ big: '2×', label: 'STRENGTH DAYS A WEEK' }], // optional extra stat tiles on the intro page
     lead: 'Let me put you on game, big dog.',
     paragraphs: [
       'Nobody told you this at 25: muscle doesn\'t stick around just because you had it once. Starting around 30, the body loses muscle a little at a time, every single decade. Most folks don\'t notice until the stairs get steeper, the grocery bags get heavier and the jeans fit different.',

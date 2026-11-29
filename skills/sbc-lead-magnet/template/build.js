@@ -1,20 +1,34 @@
-// Builds the SBC lead magnet: content.js -> playbook.html -> PDF (+ page PNGs for review).
-// Usage: node build.js [--png]
+// SBC lead magnet builder: <content.js> -> playbook.html -> PDF, plus a page check.
+// Usage: node build.js <path/to/content.js> [--png]
+// Output lands next to the content file. --png also saves review/pNN.png per page.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const C = require('./content.js');
 
-const OUT_PDF = 'SBC-40-Plus-Muscle-Playbook.pdf';
+const contentArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+if (!contentArg) { console.error('usage: node build.js <content.js> [--png]'); process.exit(2); }
+const CONTENT = path.resolve(contentArg);
+const OUT_DIR = path.dirname(CONTENT);
+const C = require(CONTENT);
+const FONTS = 'file://' + path.join(__dirname, 'fonts');
+const SHORT = C.shortTitle || C.title.join(' ');
+const OUT_PDF = path.join(OUT_DIR, C.fileName || 'SBC-Lead-Magnet.pdf');
+const STAMPS = C.intro.stamps || [];
+const CTA = Object.assign({
+  kicker: "You read the playbook. Now let's run it together.",
+  headline: ['READY TO GET', 'STRONGER?'],
+  promise: "&amp; I'll help you build your plan.",
+  body: "Tell me your age, your goal and how many days a week you can train. <b>I'll point you to the next step</b>, whether you're starting from zero or getting back in the game.",
+}, C.cta || {});
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pad = (n) => String(n).padStart(2, '0');
 const TOTAL = C.sections.length + 4; // cover, intro, sections, CTA, sources
 
 const css = `
-@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/InterTight-800-normal.woff2)}
-@font-face{font-family:'Inter';font-weight:500;src:url(fonts/Inter-500-normal.woff2)}
-@font-face{font-family:'Inter';font-weight:600;src:url(fonts/Inter-600-normal.woff2)}
-@font-face{font-family:'Instrument Serif';font-style:italic;src:url(fonts/InstrumentSerif-400-italic.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(${FONTS}/InterTight-800-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:500;src:url(${FONTS}/Inter-500-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:600;src:url(${FONTS}/Inter-600-normal.woff2)}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(${FONTS}/InstrumentSerif-400-italic.woff2)}
 :root{--o:#FF7A1A;--ink:#10181C;--panel:#1B262B;--panel2:#263438;--paper:#FFFFFF;--soft:#F4F1EC;--mute:#5C6A70}
 @page{size:8.5in 11in;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -113,7 +127,7 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .disc b{color:var(--ink)}
 `;
 
-const header = (n) => `<div class="hdr"><div><b>SBC</b>The 40+ Muscle Playbook</div><div>${pad(n)} / ${pad(TOTAL)}</div></div>`;
+const header = (n) => `<div class="hdr"><div><b>SBC</b>${esc(SHORT)}</div><div>${pad(n)} / ${pad(TOTAL)}</div></div>`;
 const footer = () => `<div class="ftr"><div>Stronger By Choice · for 40+</div><div class="dm">DM me <span>${C.keyword}</span> on Instagram</div></div>`;
 
 const cover = `<section class="page cover">
@@ -132,7 +146,7 @@ const intro = `<section class="page intro">${header(2)}
     <div class="lead tight">${esc(C.intro.lead)}</div>
     ${C.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
     <div class="how"><h3 class="tight">HOW TO USE THIS PLAYBOOK</h3><ol>${C.intro.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></div>
-    <div class="stamp"><div><b>${C.sections.length}</b><span>PLAYS</span></div><div><b>${C.sections.length * 4}</b><span>ACTION STEPS</span></div><div><b>2×</b><span>STRENGTH DAYS A WEEK</span></div></div>
+    <div class="stamp"><div><b>${C.sections.length}</b><span>PLAYS</span></div><div><b>${C.sections.length * 4}</b><span>ACTION STEPS</span></div>${STAMPS.map((x) => `<div><b>${esc(x.big)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
   </div>${footer()}</section>`;
 
 const sections = C.sections.map((s, i) => `<section class="page sec">${header(i + 3)}
@@ -145,10 +159,10 @@ const sections = C.sections.map((s, i) => `<section class="page sec">${header(i 
   <div class="punch"><div class="q">“</div><p>${esc(s.punch)}</p></div>${footer()}</section>`).join('');
 
 const cta = `<section class="page cta">
-  <div class="kick serif">You read the playbook. Now let's run it together.</div>
-  <h2 class="tight">READY TO GET<br><span class="o">STRONGER?</span></h2>
-  <div class="card"><div class="t">DM ME ON INSTAGRAM</div><div class="k tight">${C.keyword}</div><div class="t2">&amp; I'll help you build your plan.</div></div>
-  <div class="what">Tell me your age, your goal and how many days a week you can train. <b>I'll point you to the next step</b>, whether you're starting from zero or getting back in the game.</div>
+  <div class="kick serif">${esc(CTA.kicker)}</div>
+  <h2 class="tight">${esc(CTA.headline[0])}<br><span class="o">${esc(CTA.headline[1])}</span></h2>
+  <div class="card"><div class="t">DM ME ON INSTAGRAM</div><div class="k tight">${C.keyword}</div><div class="t2">${CTA.promise}</div></div>
+  <div class="what">${CTA.body}</div>
   <div class="sig">SBC · STRONGER BY CHOICE</div>
 </section>`;
 
@@ -158,13 +172,14 @@ const sources = `<section class="page src">${header(TOTAL)}
   <div class="disc"><b>Important:</b> This guide is for general education and is not medical advice. Talk with your doctor before starting a new exercise program, changing your diet or taking supplements, especially if you have diabetes, heart or kidney disease, take medication, or are recovering from an injury. Results vary. The research cited describes average findings in study groups and does not promise any individual result.</div>
   </div>${footer()}</section>`;
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>The 40+ Muscle Playbook</title><style>${css}</style></head><body>${cover}${intro}${sections}${cta}${sources}</body></html>`;
-fs.writeFileSync('playbook.html', html);
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body>${cover}${intro}${sections}${cta}${sources}</body></html>`;
+const HTML = path.join(OUT_DIR, 'playbook.html');
+fs.writeFileSync(HTML, html);
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
-  await page.goto('file://' + path.resolve('playbook.html'));
+  await page.goto('file://' + HTML);
   await page.evaluate(() => document.fonts.ready);
   // Report any page whose content overflows (cut off) or leaves a big empty gap.
   const report = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => {
@@ -179,15 +194,21 @@ fs.writeFileSync('playbook.html', html);
     });
     const ftr = p.querySelector('.ftr');
     const ftrTop = ftr ? ftr.getBoundingClientRect().top - pr.top : pr.height;
+    if (p.classList.contains('cta') || p.classList.contains('cover')) bottom = ftrTop; // centered full-bleed pages: no gap check
     return { page: i + 1, over, contentBottom: Math.round(bottom), footerTop: Math.round(ftrTop), gap: Math.round(ftrTop - bottom) };
   }));
   console.table(report);
+  // Flag problems: anything cut off, or more than ~1.25in of blank space above the footer.
+  const bad = report.filter((r) => r.over || r.gap > 120);
+  bad.forEach((r) => console.log(`CHECK page ${r.page}: ${r.over ? 'content is cut off' : `${r.gap}px of empty space`}`));
+  if (!bad.length) console.log('PAGE CHECK OK: nothing cut off, no big empty gaps');
   await page.pdf({ path: OUT_PDF, width: '8.5in', height: '11in', printBackground: true, preferCSSPageSize: true });
   if (process.argv.includes('--png')) {
-    fs.mkdirSync('review', { recursive: true });
+    const REV = path.join(OUT_DIR, 'review');
+    fs.mkdirSync(REV, { recursive: true });
     const n = report.length;
     for (let i = 0; i < n; i++) {
-      await page.locator('.page').nth(i).screenshot({ path: `review/p${pad(i + 1)}.png` });
+      await page.locator('.page').nth(i).screenshot({ path: path.join(REV, `p${pad(i + 1)}.png`) });
     }
   }
   await browser.close();
