@@ -104,6 +104,16 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .punch .q{font-family:'Instrument Serif';font-style:italic;font-size:54pt;line-height:.5;height:.32in}
 .punch p{font-family:'Inter Tight';font-weight:800;font-size:17pt;line-height:1.2;letter-spacing:-.01em}
 .sec .ftr{margin-top:0}
+/* dark theme: content.js sets theme: 'dark' */
+body.dark,body.dark .page,body.dark .cover,body.dark .cta{background:#000}
+body.dark .page{color:#fff}
+body.dark .intro .lead,body.dark .sec .ttl,body.dark .src h2,body.dark .steps h4{color:#fff}
+body.dark .intro p,body.dark .why p,body.dark .step p,body.dark .src li,body.dark .disc{color:#E4E8E9}
+body.dark .hdr,body.dark .ftr,body.dark .sec .ttl small,body.dark .stamp span{color:#9AA5A9}
+body.dark .ftr .dm,body.dark .disc b{color:#fff}
+body.dark .steps h4:after{background:#2A3236}
+body.dark .step,body.dark .stamp div,body.dark .disc{background:#14181A;border-color:#2A3236}
+body.dark .statbox,body.dark .how{background:#161C1F;box-shadow:inset 0 0 0 1px #2A3236}
 /* CTA */
 .cta{background:var(--ink);color:#fff;padding:.7in;align-items:center;text-align:center;justify-content:center}
 .cta:before{content:'';position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:7in;height:7in;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.32),rgba(255,122,26,0) 66%)}
@@ -175,7 +185,7 @@ const sources = `<section class="page src">${header(TOTAL)}
   <div class="disc"><b>Important:</b> This guide is for general education and is not medical advice. Talk with your doctor before starting a new exercise program, changing your diet or taking supplements, especially if you have diabetes, heart or kidney disease, take medication, or are recovering from an injury. Results vary. The research cited describes average findings in study groups and does not promise any individual result.</div>
   </div>${footer()}</section>`;
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body>${cover}${intro}${sections}${cta}${sources}</body></html>`;
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body class="${C.theme === 'dark' ? 'dark' : ''}">${cover}${intro}${sections}${cta}${sources}</body></html>`;
 const HTML = path.join(OUT_DIR, 'playbook.html');
 fs.writeFileSync(HTML, html);
 
