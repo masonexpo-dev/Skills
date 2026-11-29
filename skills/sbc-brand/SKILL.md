@@ -1,0 +1,40 @@
+---
+name: sbc-brand
+description: The user's brand rules for SBC (Stronger By Choice): brand orange #FF7A1A, voice, audience, the "Comment PLATE" CTA plate, and lessons from past reel edits. Use whenever editing, captioning, scripting or designing any video, reel, thumbnail or graphic for the user, together with brand-nat-styles, script-writer or the video editing skills.
+---
+
+# SBC: Stronger By Choice brand
+
+Apply these rules on top of whichever editing or scripting skill is running. Where they conflict with another skill's defaults (for example a skill's default yellow), **these win**.
+
+## Brand
+- **Program:** SBC, Stronger By Choice.
+- **Audience:** people 40+ who want to lose fat, build muscle and control blood sugar, without feeling like they gave up.
+- **Brand colour:** orange **#FF7A1A** (RGB 255, 122, 26). Use it for every highlighted or keyword caption, punch line, payoff word, divider line, chip, tick and glow. Never yellow.
+- **Supporting colours:** white text for the small lines; dark teal or charcoal panels (#10181C to #263438).
+- **Fonts:** Inter Tight 800 for punch words and titles, Inter 500/600 for small lines, Instrument Serif italic for the soft lead-in line. These are in `brand-nat-styles/guide/fonts/`.
+
+## Voice
+- Talks like a coach: "big dog", "let me put you on game", "nah".
+- Short spoken sentences, straight to the point.
+- Uses metaphors, not jargon: muscle as a glucose **gas tank**, an **off-ramp** for sugar traffic, a **retirement account** where every rep is a deposit.
+- Health claims stay general and hedged, as in the user's own clips ("supports", "over time", "when combined with healthy eating and consistent training"). No invented numbers or cure promises.
+
+## CTA: "Comment PLATE" plate (V17 style, brand version)
+The last ~2.8 seconds of every reel, unless the user names a different keyword:
+1. Background: the final frame blurred and darkened.
+2. Top: **SBC** in orange, **STRONGER BY CHOICE** in white, and a small line: *for 40+ · lose fat · build muscle · control blood sugar*.
+3. A white rounded card with an orange ring pops in, types "Comment", then a big orange **PLATE** pops with a slight overshoot, then *"& I'll DM you the free guide."*
+4. Sound: a whoosh as the card comes in and a soft ding on PLATE.
+
+The reference implementation is `cta_card()` in `tools/edit3.py`.
+
+## Editing lessons (learned on the first SBC reel)
+- **Face clearance:** the user often pushes in toward the camera mid-take. Measure the chin position over time and keep captions below the lowest chin in each phrase. When there's no room below the chin, put the payoff word **above the head** or switch to an **L2 split screen** with the graphic on top.
+- **Text behind the head (H1 / X17)** needs headroom. Use it only in wide shots, and measure the text's real width so it stays inside the 35 px side margins.
+- **Safe zone:** top 220 px, bottom 450 px, 35 px on each side, and 100 px on the right below y = 1280 (at 1080×1920).
+- **Low-resolution sources** (for example 496×864 AI clips) will look soft at 1080×1920. Tell the user before rendering.
+- Always show a storyboard before the full render, and render to a new versioned filename.
+
+## Tools
+`tools/edit.py`, `tools/edit2.py` and `tools/edit3.py` are the Python and ffmpeg pipeline used for the first SBC reel: grade, zoom, C6 captions, H1/X17 behind-head text using a person cutout (rembg `u2net_human_seg`, MIT licence), the L2 split with the B10 diagram and checklist, and the CTA plate. They expect a `fonts/` folder of `.ttf` files next to them, converted from the brand-nat-styles `.woff2` fonts with fontTools. Reuse and adapt them; the timings inside are specific to that reel.
