@@ -1,0 +1,2 @@
+- 2026-11-29 · #2 Negative Command · "Stop pounding your knees, big dog. Climb." · XCLIMB + Strength, CTA FREE · scripts/2026-11-29-xclimb-jackhammer.md
+- 2026-11-29 · #3 Nobody Tells You · "Nobody tells you your best week starts Sunday." · XCLIMB + Strength, CTA FREE · scripts/2026-11-29-xclimb-sunday-deposit.md
