@@ -75,11 +75,11 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 
 /* coach photos */
 .cover .shot{position:absolute;right:0;bottom:0;width:5.1in;height:5.4in;object-fit:cover;object-position:center top;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 80%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,transparent 0%,#000 24%,#000 82%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .cover.has-shot .sub{max-width:3.3in;font-size:21pt}
 .cover.has-shot .tag .fine{display:none}
-.cover.has-shot h1,.cover.has-shot .sub,.cover.has-shot .chip{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.cover.has-shot h1,.cover.has-shot .sub,.cover.has-shot .chip,.cover.has-shot .coach,.cover.has-shot .tag{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 .cover.has-shot .chip{background:rgba(0,0,0,.55)}
 .cover .coach{font-size:10.5pt;font-weight:600;letter-spacing:.18em;color:#fff;text-transform:uppercase;margin-bottom:.12in}
 .meet{display:flex;align-items:center;gap:.22in}
