@@ -34,7 +34,7 @@ Search the web for the biggest struggles people 40+ have with the topic, and the
 Make a folder `skills/sbc-brand/lead-magnets/<topic-slug>/`, copy `content.example.js` into it as `content.js`, and replace everything. Fields:
 - `title`: three cover lines; the middle one prints big and orange. `shortTitle` goes in the page header. `fileName` is the PDF name (`SBC-<Topic>.pdf`). `subtitle` is one sentence in the serif italic.
 - `keyword`: the DM keyword in capitals.
-- `theme`: `'dark'` for black pages with white text (the user's preference for The Real-Life Friction Fix). Leave it out for white pages.
+- `theme`: pages are **black with white text by default** (the user's choice for every lead magnet). Set `theme: 'light'` only if the user asks for white pages.
 - `intro`: `lead` (a punchy opener), 3 short `paragraphs`, 3 `how` steps (the last one is the DM ask), and optional `stamps` (extra stat tiles, at most one).
 - `sections`: **10 to 17 plays**. Each one has:
   - `title`: short, punchy, at most about 6 words.

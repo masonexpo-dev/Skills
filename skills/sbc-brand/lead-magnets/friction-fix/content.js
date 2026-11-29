@@ -7,7 +7,6 @@ module.exports = {
   fileName: 'SBC-Real-Life-Friction-Fix.pdf',
   subtitle: '17 things that knock adults 40+ off track, and the exact move that gets you back on.',
   keyword: 'CONTROL',
-  theme: 'dark',                             // black pages; omit for white pages
 
   intro: {
     stamps: [{ big: '34%', label: 'HIT THE WEEKLY ACTIVITY TARGET' }],

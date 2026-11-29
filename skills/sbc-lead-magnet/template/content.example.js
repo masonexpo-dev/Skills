@@ -7,6 +7,7 @@ module.exports = {
   fileName: 'SBC-40-Plus-Muscle-Playbook.pdf',
   subtitle: '15 moves to build muscle, keep your strength and protect your blood sugar after 40.',
   keyword: 'STRONGER',
+  // theme: 'light',                         // uncomment for white pages (default is black)
 
   intro: {
     stamps: [{ big: '2×', label: 'STRENGTH DAYS A WEEK' }], // optional extra stat tiles on the intro page

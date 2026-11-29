@@ -104,7 +104,7 @@ body{font-family:'Inter',sans-serif;font-weight:500;color:var(--ink);-webkit-pri
 .punch .q{font-family:'Instrument Serif';font-style:italic;font-size:54pt;line-height:.5;height:.32in}
 .punch p{font-family:'Inter Tight';font-weight:800;font-size:17pt;line-height:1.2;letter-spacing:-.01em}
 .sec .ftr{margin-top:0}
-/* dark theme: content.js sets theme: 'dark' */
+/* dark (black) theme is the default; content.js can set theme: 'light' for white pages */
 body.dark,body.dark .page,body.dark .cover,body.dark .cta{background:#000}
 body.dark .page{color:#fff}
 body.dark .intro .lead,body.dark .sec .ttl,body.dark .src h2,body.dark .steps h4{color:#fff}
@@ -185,7 +185,7 @@ const sources = `<section class="page src">${header(TOTAL)}
   <div class="disc"><b>Important:</b> This guide is for general education and is not medical advice. Talk with your doctor before starting a new exercise program, changing your diet or taking supplements, especially if you have diabetes, heart or kidney disease, take medication, or are recovering from an injury. Results vary. The research cited describes average findings in study groups and does not promise any individual result.</div>
   </div>${footer()}</section>`;
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body class="${C.theme === 'dark' ? 'dark' : ''}">${cover}${intro}${sections}${cta}${sources}</body></html>`;
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(SHORT)}</title><style>${css}</style></head><body class="${C.theme === 'light' ? '' : 'dark'}">${cover}${intro}${sections}${cta}${sources}</body></html>`;
 const HTML = path.join(OUT_DIR, 'playbook.html');
 fs.writeFileSync(HTML, html);
 
