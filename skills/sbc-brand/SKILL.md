@@ -42,6 +42,13 @@ The reference implementation is `cta_card()` in `tools/edit3.py`.
 ## Tools
 `tools/edit.py`, `tools/edit2.py` and `tools/edit3.py` are the Python and ffmpeg pipeline used for the first SBC reel: grade, zoom, C6 captions, H1/X17 behind-head text using a person cutout (rembg `u2net_human_seg`, MIT licence), the L2 split with the B10 diagram and checklist, and the CTA plate. They expect a `fonts/` folder of `.ttf` files next to them, converted from the brand-nat-styles `.woff2` fonts with fontTools. Reuse and adapt them; the timings inside are specific to that reel.
 
+## Tagline: right after every hook (standing rule)
+Every SBC reel and ad goes **hook first, then the tagline, then the subject**. The tagline is always:
+> "Welcome back to Stronger by Choice, where we help people over 40 build muscle, burn fat, and control their blood sugar."
+- Spoken in the user's cloned voice. Visual: the podcast-set avatar look (mic, warm studio light) from `SBC-Private/ny-ad/avatar/src/podcast_source.mp4`, regenerated so the lips match the tagline (Higgsfield Wan 2.7 from a frame of that clip is the cheaper route).
+- On screen: "welcome back to" in serif, the orange **SBC · STRONGER BY CHOICE** bar, a **40+** badge on "over 40", and **BUILD MUSCLE / BURN FAT / CONTROL BLOOD SUGAR** chips on each phrase. Reference: `tagScene()` in `SBC-Private/ny-ad/tagline.js` (about 6 s).
+- Never let the hook's own words repeat the tagline. Use the hook to stop the scroll, then the tagline.
+
 ## Motion graphics reels
 For an all-graphics brand video (no footage), use the `motion-reel` skill. Its `tools/reel-example.js` is the first SBC reel (34 s): pulse open, YOUR BODY STARTS MAKING CHOICES, the orange strike into "unless YOU CHOOSE.", the SBC ring ident, gas tank / off-ramp / deposit scenes, a 12-card montage, the extruded 40+ hero and the PLATE plate. The voiceover uses the SBC AI-avatar voice, cloned with Chatterbox.
 
