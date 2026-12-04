@@ -1,0 +1,110 @@
+<title>SBC Reel Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a motion designer's pitch board for a brand reel
+   IDEA a film storyboard / edit timeline: shots in order, timecodes, beat grid
+   PICTURE the 34 s timeline band of 11 scenes, then the real rendered frames per shot
+   COLOUR SBC charcoal #10181C ground, white ink, brand orange #FF7A1A as the one accent
+   TYPE Inter Tight 800 display + Inter text, Instrument Serif italic for the soft lead-ins
+   LAYOUT laptop: title + spec row, full-width timeline, then shot rows (frames left, notes right); phone: stacked */
+:root{color-scheme:dark;--bg:#10181C;--bg2:#0B1114;--panel:#1A2428;--line:#2A383D;--ink:#FFFFFF;--mute:#A9B8BD;--or:#FF7A1A}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(34px,5.4vw,60px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h1 b{color:var(--or);font-weight:800}
+.lead{font:italic 26px/1.25 'Instrument Serif',serif;color:var(--mute);margin:0 0 22px;max-width:60ch}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec div{background:var(--panel);padding:12px 16px}
+.spec span{display:block;color:var(--mute);font-size:13px}
+.spec strong{font:700 19px/1.3 'Inter Tight',sans-serif;white-space:nowrap}
+.tl{margin-top:28px}
+.tlbar{display:flex;height:74px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tlbar a{display:flex;flex-direction:column;justify-content:space-between;padding:8px 8px;color:var(--ink);text-decoration:none;border-right:1px solid var(--bg);font-size:13px;line-height:1.2;overflow:hidden}
+.tlbar a:nth-child(odd){background:#22302F}.tlbar a:nth-child(even){background:#1A2428}
+.tlbar a.hot{background:var(--or)}
+.tlbar a b{font:800 15px 'Inter Tight',sans-serif}
+.tlbar a:hover{outline:2px solid var(--or);outline-offset:-2px}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.shot{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:28px;border-top:1px solid var(--line);align-items:start}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frames.one{grid-template-columns:1fr 1fr}
+.frames figure{margin:0}
+.frames img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+.frames figcaption{color:var(--mute);font-size:13px;margin-top:5px;font-variant-numeric:tabular-nums}
+.tc{color:var(--or);font:700 15px 'Inter Tight',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+h2{font:800 clamp(26px,3vw,36px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:4px 0 12px}
+.notes dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+.notes dt{color:var(--mute);font-size:14px;padding-top:2px}
+.notes dd{margin:0}
+.vo{font:italic 22px/1.3 'Instrument Serif',serif;color:var(--ink)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:0 0 112px;margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.strip figcaption{color:var(--mute);font-size:13px;margin-top:4px}
+.montage{grid-template-columns:minmax(0,1fr)}
+.ask{background:var(--or);color:#10181C}
+.ask h2{color:#10181C}
+.ask ol{margin:0;padding-left:1.2em;max-width:70ch}
+.ask li{margin-bottom:8px}
+.small{color:var(--mute);font-size:14px;margin-top:10px}
+@media(max-width:760px){.shot{grid-template-columns:minmax(0,1fr)}.tlbar a span{display:none}.tlbar{height:56px}}
+</style>
+
+<header class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <h1><b>SBC</b> Stronger By Choice: the motion reel</h1>
+    <p class="lead">A 34-second, all-graphics brand reel cut to a 120 BPM beat. These frames come straight from the animation engine, so this is what will render.</p>
+    <div class="spec">
+      <div><span>Format</span><strong>1080 × 1920, 30 fps</strong></div>
+      <div><span>Length</span><strong>34 s · 68 beats</strong></div>
+      <div><span>Scenes</span><strong>11 + 12-card montage</strong></div>
+      <div><span>Palette</span><strong>#FF7A1A · white · charcoal</strong></div>
+      <div><span>Type</span><strong>Inter Tight · Instrument Serif</strong></div>
+      <div><span>Sound</span><strong>Original score + SFX</strong></div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap" id="shots"></div></main>
+
+<section class="band ask"><div class="wrap">
+  <h2>Before I render, tell me</h2>
+  <ol>
+    <li><b>Approve as is</b>, or name a scene number and what to change (copy, order, colours, pace).</li>
+    <li><b>Voice or music?</b> The plan is my own synthesized score: heartbeat open, beat drop at the ident, a build in the montage, a hit on "40+" and a ding on PLATE. If you'd rather have a voiceover or your own track, send it and I'll cut to it.</li>
+    <li><b>The X post you linked</b> didn't load from here (x.com is blocked in this environment). If it was a style reference, paste the text or a screenshot and I'll match it.</li>
+  </ol>
+  <p class="small" style="color:#10181C">Health lines stay general: the blood-sugar chart says "steadier" and is a drawing, not data. "1,000 reps banked" is a counter, not a claim.</p>
+</div></section>
+
+<script>
+{
+const S=[
+ {id:'00',n:'Pulse',a:0,b:2,f:['0.50','1.60'],act:'Black screen. A single orange dot beats like a heart (lub-dub) with rings rippling out. On beat 3 the dot launches right and draws an ECG line with two spikes. "after 40," fades up in serif.',mo:'Ripple rings, glow pulse on the kick, path drawn by a moving head.',snd:'Two heartbeats (sub thumps), then a rising tone as the line runs.'},
+ {id:'01',n:'The problem',a:2,b:5,f:['3.90','4.90'],act:'Kinetic type stacks one word per beat: YOUR / BODY / STARTS / MAKING / CHOICES (orange). Each word slides up through a mask, an orange tick shoots out beside it. Then "for you." in serif.',mo:'Masked slide-up reveals, a slow camera push and tilt, a camera kick on every word.',snd:'Beat comes in: kick on every word, ticking hats, low drone.'},
+ {id:'02',n:'The turn',a:5,b:7,f:['5.15','6.50'],hot:1,act:'An orange bar strikes through "for you." then explodes to fill the screen orange. "unless" floats in; YOU and CHOOSE. slam down one after the other with screen shake. An iris opens into the ident.',mo:'Strike that becomes the transition, slam scale-in with drop shadow, iris wipe with a white ring.',snd:'Whoosh into a hit on the orange fill; two slams; reverse swell into the iris.'},
+ {id:'03',n:'Ident',a:7,b:10,f:['8.00','9.30'],act:'An orange ring draws itself with a tick-mark dial. SBC drops in letter by letter, the ring bursts (spokes + confetti squares), then STRONGER BY CHOICE and the 40+ tagline. A light sweep crosses the logo.',mo:'Stroke-on ring, overshoot letter drops, particle burst with gravity, specular light sweep, whip pan out.',snd:'The drop: full beat starts on the burst, big impact, whip whoosh out.'},
+ {id:'04',n:'Gas tank',a:10,b:14,f:['12.20','13.80'],act:'"muscle is your SUGAR GAS TANK". A glass tank labelled MUSCLE pops in. Sugar cubes rain into it, each one splashes and raises the orange fuel level; the gauge below swings from E to F.',mo:'Simulated wave surface, rising bubbles, splash particles, gauge needle tied to the fill.',snd:'A pitched plop per cube, rising in pitch as the tank fills. Gauge click at F.'},
+ {id:'05',n:'Off-ramp',a:14,b:18,f:['15.00','16.50'],act:'"build an OFF-RAMP for the sugar traffic". A highway full of orange sugar cars. A ramp draws itself off to a MUSCLE exit sign and half the traffic peels off. Below, the BLOOD SUGAR line goes from SPIKY to STEADIER. The camera dives into the line.',mo:'Road wipe-on, cars driven along a bezier path, live morphing chart, zoom-through transition.',snd:'Car whooshes panned left to right, a sign pop, filter sweep on the dive.'},
+ {id:'06',n:'Deposit',a:18,b:22,f:['19.60','21.60'],act:'"every rep is a DEPOSIT". Spinning orange coins drop and each one grows a bar; bars compound upward. A REPS BANKED counter rolls to 1,000. A curve draws through the bars and its arrow shoots off the top of frame.',mo:'Coin flips, overshoot bar growth with hit flashes, odometer digits, the arrow leads a vertical whip.',snd:'Coin ding per bar (rising), cash-register tick on the counter, riser into the montage.'},
+ {id:'07',n:'The promise',a:22,b:25,montage:['22.10','22.40','22.60','22.85','23.10','23.30','23.60','23.85','24.10','24.35','24.60','24.85'],act:'Twelve cards, one every eighth note: LOSE / FAT / BUILD / MUSCLE / CONTROL / BLOOD / SUGAR / icon grid / without / GIVING / UP / YOUR LIFE. Every card is a different technique.',mo:'Slide, scale slam, outline echo, sliced type, 3D flip, icon pop, sugar-cube rain, echo stack, shake.',snd:'Eighth-note stutter build, snare roll pitching up, cut to silence before the hit.'},
+ {id:'08',n:'40+',a:25,b:28.8,f:['25.20','27.90'],hot:1,act:'A white flash and a giant extruded 3D "40+" crashes in from huge to frame. Rings pulse out on every beat. Then: ISN\'T THE END. / it\'s where you / CHOOSE.',mo:'34-layer extrusion with a rotating light angle, light sweep, shockwave rings, decaying shake.',snd:'The biggest hit of the piece, then the full groove for the payoff lines.'},
+ {id:'09',n:'CTA',a:28.8,b:32.2,f:['29.60','30.90'],act:'Your brand CTA plate: the hero frame blurred and darkened, SBC + STRONGER BY CHOICE + tagline on top. The white card with the orange ring pops in, types "Comment", PLATE pops with overshoot, "& I\'ll DM you the free guide."',mo:'Built to the sbc-brand spec: blur-darken background, card pop, typing caret, overshoot keyword, confetti.',snd:'Whoosh as the card lands, soft typing ticks, a ding on PLATE. Music filters down.'},
+ {id:'10',n:'End',a:32.2,b:34,f:['32.40','33.10'],act:'The card collapses back into the orange dot from the opening. One last heartbeat, "STRONGER BY CHOICE / your body. your choice.", the dot shrinks to black.',mo:'Rect-to-circle morph, a callback to shot 00 so the reel loops cleanly.',snd:'A final lub-dub, then silence.'},
+];
+const fmt=s=>'0:'+String(Math.floor(s)).padStart(2,'0')+'.'+String(Math.round((s%1)*10));
+document.getElementById('tl').innerHTML='<div class="tlbar">'+S.map(s=>`<a href="#s${s.id}" class="${s.hot?'hot':''}" style="flex:${s.b-s.a}"><b>${s.id}</b><span>${s.n}</span></a>`).join('')+'</div><div class="ticks"><span>0:00</span><span>0:08.5</span><span>0:17</span><span>0:25.5</span><span>0:34</span></div>';
+document.getElementById('shots').innerHTML=S.map(s=>{
+ const imgs=s.montage
+  ? `<div class="strip">${s.montage.map((t,i)=>`<figure><img src="f/f_${t}.jpg" alt="Montage card ${i+1}" loading="lazy"><figcaption>${String(i+1).padStart(2,'0')} · ${fmt(+t)}</figcaption></figure>`).join('')}</div>`
+  : `<div class="frames">${s.f.map(t=>`<figure><img src="f/f_${t}.jpg" alt="${s.n} at ${fmt(+t)}" loading="lazy"><figcaption>frame at ${fmt(+t)}</figcaption></figure>`).join('')}</div>`;
+ const notes=`<div class="notes"><div class="tc">${s.id} · ${fmt(s.a)} to ${fmt(s.b)} · ${(s.b-s.a).toFixed(1)} s</div><h2>${s.n}</h2><dl><dt>On screen</dt><dd>${s.act}</dd><dt>Motion</dt><dd>${s.mo}</dd><dt>Sound</dt><dd>${s.snd}</dd></dl></div>`;
+ return `<section class="shot ${s.montage?'montage':''}" id="s${s.id}">${s.montage?notes+imgs:imgs+notes}</section>`;
+}).join('');
+}
+</script>
